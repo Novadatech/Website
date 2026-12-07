@@ -63,7 +63,8 @@ export default function WcSiteBehaviour() {
 
     const sticky = document.querySelector<HTMLElement>(".sticky-cta");
     const hero = document.querySelector("#hero-cta");
-    const closing = document.querySelector("#review");
+    /* #review on Workforce Continuity, #book on the AI Workforce pages. */
+    const closing = document.querySelector("#review") ?? document.querySelector("#book");
     if (sticky && hero && closing && "IntersectionObserver" in window) {
       const link = sticky.querySelector("a");
       let heroPassed = false;

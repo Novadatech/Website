@@ -46,15 +46,18 @@
  * ⚠️ THE BASE PIXEL AND PageView COME FROM src/app/layout.tsx. This
  * file adds the Schedule event only. ensureFbq is idempotent and
  * returns the existing fbq, so PageView is never fired twice.
+ * 🔴 7 DECEMBER 2026: RE-STYLED IN THE CHATGPT-BUILT DESIGN with the AI
+ * Workforce pages (founder: "Use this new design"), so a booker lands on
+ * the same design they booked from. The pixel, the Google Ads hook and
+ * the wording are unchanged; only the render below is new.
  * ══════════════════════════════════════════════════════════════════════
  */
 
 import { useEffect, useState, type ComponentType } from "react";
 import Script from "next/script";
 import { Check, Mail, ClipboardList, FileText } from "lucide-react";
-import DeskFooter from "@/components/desk/DeskFooter";
-import { FRAME, GUTTER, MICRO } from "@/components/desk/tokens";
-import { CREAM, CREAM_DEEP, LpHeader, SERIF } from "@/components/lp/kit";
+import { GptFooter, GptHeader, GptSticky, Icon } from "@/components/gpt/Gpt";
+import { AUDIENCES, POSITION } from "@/content/offers";
 
 const PIXEL_ID = "3515804598723791";
 
@@ -201,21 +204,9 @@ export default function ConfirmedPage({
     },
   ];
 
-  /*
-   * ⚠️ BOTH GROUND ATTRIBUTES BELOW, AND NEITHER IS DECORATION.
-   * Without data-theme="desk" the body falls back to the site's legacy
-   * dark surface, which flashes near-black in the overscroll gutter and
-   * makes inherited body text white on cream. data-lp="cream" is what
-   * paints that gutter the same cream as the page rather than white.
-   * Both rules live in src/app/globals.css.
-   */
+  const links = AUDIENCES.map((a) => ({ label: a.name, href: a.href }));
   return (
-    <div
-      data-theme="desk"
-      data-lp="cream"
-      className="min-h-screen font-sans"
-      style={{ backgroundColor: CREAM }}
-    >
+    <div className="gpt-site ai-site">
       {googleAdsSendTo ? (
         <Script id="gtag-conversion-confirmed" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -226,106 +217,72 @@ gtag('event','conversion',{'send_to':'${googleAdsSendTo}'});`}
       {/* ⚠️ THE HEADER CTA POINTS BACK AT THE OFFER, NOT AT #book. This
           page has no booking section, and inviting somebody who has just
           booked to book again is how a calendar fills with duplicates. */}
-      <LpHeader cta="See the offer" ctaShort="The offer" ctaHref={backHref} />
+      <GptHeader
+        sub="AI Workforce"
+        logoHref="/ai-workforce"
+        solutions={{ caption: "Choose your solution", links }}
+        nav={[{ label: "About", href: "/why-novada" }]}
+        cta={{ label: "See the offer", short: "The offer", href: backHref }}
+      />
 
-      <main>
-        {/* ── THE CONFIRMATION ─────────────────────────────────────── */}
-        <section
-          className="relative overflow-hidden"
-          style={{ backgroundColor: CREAM }}
-        >
-          <div className={`${FRAME} ${GUTTER} py-14 md:py-20`}>
-            <div className="mx-auto max-w-[760px] text-center">
-              <span
-                aria-hidden
-                className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 shadow-cta"
-              >
-                <Check
-                  aria-hidden
-                  className="h-7 w-7 text-white"
-                  strokeWidth={2.4}
-                />
-              </span>
-              <p className={`${MICRO} text-brand-500`}>Booking confirmed</p>
-              <h1
-                style={SERIF}
-                className="mt-4 text-balance text-[clamp(1.9rem,1.2rem+2.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.015em] text-ink-950"
-              >
-                You are booked. Here is what to have ready.
+      <main id="main">
+        <div className="hero-wrap">
+          <section className="hero container hero--information confirmed-hero" aria-labelledby="hero-title">
+            <div className="hero-copy">
+              <p className="audience">Booking confirmed</p>
+              <h1 id="hero-title">
+                You are booked. <span>Here is what to have ready.</span>
               </h1>
-              <p className="mx-auto mt-6 max-w-[58ch] text-lg leading-relaxed text-ink-600">
+              <p className="lead">
                 Your calendar invite is on its way. It is thirty minutes and
                 nothing is signed on the call. The three notes below are worth
                 two minutes of preparation, and they are the difference between
                 a general conversation and a specific one.
               </p>
+              <div className="hero-actions">
+                <a className="btn" href={backHref}>
+                  {backLabel}
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        {/* ── BEFORE WE SPEAK ──────────────────────────────────────── */}
-        <section style={{ backgroundColor: CREAM_DEEP }}>
-          <div className={`${FRAME} ${GUTTER} py-16 md:py-20`}>
-            <div className="grid gap-5 md:grid-cols-3">
-              {steps.map((s) => (
-                <div
-                  key={s.title}
-                  className="rounded-lg border border-ink-100 bg-white p-7 shadow-float"
-                >
-                  <span
-                    aria-hidden
-                    className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-100"
-                  >
-                    <s.icon
-                      aria-hidden
-                      className="h-5 w-5 text-brand-600"
-                      strokeWidth={1.9}
-                    />
-                  </span>
-                  <h2
-                    style={SERIF}
-                    className="text-xl font-bold leading-snug text-ink-950"
-                  >
-                    {s.title}
-                  </h2>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
-                    {s.body}
-                  </p>
-                </div>
+        <section className="section">
+          <div className="container">
+            <div className="editorial-grid">
+              {steps.map((st) => (
+                <article key={st.title} className="editorial-item">
+                  <h3>{st.title}</h3>
+                  <p>{st.body}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── THE WAY BACK ─────────────────────────────────────────── */}
-        <section style={{ backgroundColor: CREAM }}>
-          <div className={`${FRAME} ${GUTTER} py-14 md:py-16`}>
-            <div className="mx-auto max-w-[760px] text-center">
-              <p className="text-base text-ink-600">
-                Need to reach us before the call?{" "}
-                {/* ⚠️ inline-flex + min-h-11 is not decoration. A bare
-                    inline link is only as tall as its own line box,
-                    about 20px, and this site holds a 44px tap floor.
-                    It was 20px in the design this replaced. */}
-                <a
-                  href={`mailto:${contactEmail}`}
-                  className="inline-flex min-h-11 items-center font-semibold text-brand-500 underline-offset-4 hover:underline"
-                >
+        <section className="section closing" aria-labelledby="closing-title">
+          <div className="container">
+            <div className="eyebrow">Need to reach us before the call?</div>
+            <ul className="agenda">
+              <li>
+                <Icon name="check" />
+                <a id="closing-title" href={`mailto:${contactEmail}`}>
                   {contactEmail}
                 </a>
-              </p>
-              <a
-                href={backHref}
-                className={`${MICRO} mt-7 inline-flex min-h-11 items-center text-ink-500 transition-colors duration-150 hover:text-brand-500`}
-              >
-                {backLabel}
-              </a>
-            </div>
+              </li>
+            </ul>
           </div>
         </section>
       </main>
 
-      <DeskFooter />
+      <GptFooter
+        copy={`${POSITION} Alongside your team, never instead of them.`}
+        cols={[{ title: "Who we run it for", links: [...links, { label: "Why Novada", href: "/why-novada" }] }]}
+        tagline="Our own team. Never a call centre."
+        email={contactEmail}
+      />
+      <GptSticky label="See the offer" href={backHref} />
     </div>
   );
 }

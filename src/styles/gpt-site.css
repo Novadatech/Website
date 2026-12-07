@@ -746,4 +746,72 @@ body.has-sticky:has(.gpt-site) footer{padding-bottom:30px}}
 @media(max-width:480px){.gpt-site .testimonial-card{padding:24px}}
 .gpt-site .booking-frame{display:block;width:100%;min-height:600px;border:0;border-radius:12px;margin:4px 0 0;background:white}
 .gpt-site .booking-card .email-note{margin-top:14px}
+.gpt-site .agents-preview h2{font-size:27px}
+.gpt-site .agents-preview .pool-route{gap:8px}
+.gpt-site .agents-preview .pool-row{padding:10px 14px;gap:12px}
+.gpt-site .agents-preview .pool-row strong{display:block;font-size:15px;line-height:1.3}
+.gpt-site .agents-preview .pool-row small{display:block;font-size:13px;line-height:1.35;color:#5b7268}
+.gpt-site .agents-preview .pool-row svg{width:21px;height:21px;stroke:#315e4c}
+.gpt-site .agents-preview .pool-outcome{margin-top:16px}
+.gpt-site .client-strip{background:white;border-bottom:1px solid var(--line)}
+.gpt-site .client-strip .container{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:26px 0;flex-wrap:wrap}
+.gpt-site .client-strip p{margin:0;font-size:16px;font-weight:650;color:var(--ink);max-width:420px;line-height:1.45}
+.gpt-site .client-logos{display:flex;align-items:center;gap:20px 44px;flex-wrap:wrap}
+.gpt-site .client-logo{height:38px;width:auto;object-fit:contain;display:block}
+.gpt-site .client-logo--morningstar{height:54px}
+@media(max-width:850px){.gpt-site .client-strip .container{flex-direction:column;align-items:flex-start;padding:22px 0}
+.gpt-site .client-logo{height:32px}
+.gpt-site .client-logo--morningstar{height:46px}}
+.gpt-site .services .service-card .card-cta{margin-top:18px;align-self:flex-start;font-size:15px}
+.gpt-site .services .service-card ul:last-of-type+.card-cta{margin-top:auto}
+.gpt-site .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 36px}
+.gpt-site .stat{border-top:1px solid #46626a;padding-top:18px}
+.gpt-site .stat-n{margin:0 0 8px;font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--lime);font-variant-numeric:tabular-nums}
+.gpt-site .stat-b{margin:0;font-size:15px;line-height:1.55;color:#bdd0d2}
+.gpt-site .control .section-head h2{color:white}
+@media(max-width:480px){.gpt-site .stat-grid{grid-template-columns:1fr}}
+.gpt-site .talk-cta{display:flex;justify-content:flex-end;align-items:flex-end;height:100%}
+@media(max-width:850px){.gpt-site .talk-cta{justify-content:flex-start}}
+.gpt-site .oversight .service-card--people{background:var(--ink);border-color:var(--ink)}
+.gpt-site .oversight .service-card--people h3{color:white}
+.gpt-site .oversight .service-card--people li{color:#d3e2e1}
+.gpt-site .oversight .service-card--people li::before{color:var(--lime)}
+.gpt-site .oversight .service-card--people .service-icon{background:#1d404b}
+.gpt-site .oversight .service-card--people .service-icon svg{stroke:var(--lime)}
+.gpt-site .oversight-note{margin:34px auto 0;max-width:760px;text-align:center;font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.gpt-site .agent-grid{grid-template-columns:repeat(3,1fr)}
+.gpt-site .agent-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.gpt-site .agent-top .service-icon{margin:0}
+.gpt-site .agent-stages{font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#315e4c;background:#e7f1e3;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.gpt-site .agent-role{margin:0 0 6px;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#376553}
+.gpt-site .agent-card h3{font-size:21px}
+.gpt-site .agent-card .agent-span{margin:-4px 0 16px;font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#7b9188}
+.gpt-site .agent-centre{background:#d6f3b8;border-color:#bbd4ab;justify-content:center}
+.gpt-site .agent-centre .service-icon{background:white}
+.gpt-site .agent-centre p{color:#34563f}
+.gpt-site .agent-centre .text-link{align-self:flex-start;font-size:15px}
+@media(max-width:1120px){.gpt-site .agent-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.gpt-site .agent-grid{grid-template-columns:1fr}}
+.gpt-site .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px}
+.gpt-site .logo-tile{display:flex;align-items:center;justify-content:center;height:96px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.gpt-site .logo-tile img{max-height:40px;max-width:130px;width:auto;height:auto;object-fit:contain}
+@media(max-width:850px){.gpt-site .logo-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.gpt-site .logo-grid{grid-template-columns:1fr 1fr}
+.gpt-site .logo-tile{height:84px}}
+.gpt-site .booking-card>.eyebrow+.booking-frame{margin-top:16px}
+.gpt-site .door-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gpt-site .door-card .btn{align-self:flex-start;margin-top:auto}
+.gpt-site .door-card p.door-for{margin:0 0 8px;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#376553}
+@media(max-width:850px){.gpt-site .door-grid{grid-template-columns:1fr}}
+.gpt-site a.pool-row{color:inherit;transition:border-color .18s,box-shadow .18s}
+.gpt-site a.pool-row:hover{border-color:#9fc58f;box-shadow:0 6px 16px #1f44161a}
+.gpt-site .pool-row strong{display:block}
+.gpt-site .pool-row small{display:block;color:#5b7268;font-size:14px;line-height:1.45}
+.gpt-site .focus-foot{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:#35564c;font-weight:600}
+.gpt-site .door-links{display:grid;gap:14px}
+.gpt-site .door-link{display:grid;gap:4px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#f7faf5;color:var(--ink);transition:border-color .18s,background .18s}
+.gpt-site .door-link:hover{border-color:#9fc58f;background:white}
+.gpt-site .door-link .door-for{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#376553}
+.gpt-site .door-link strong{font-size:20px;letter-spacing:-.03em;line-height:1.25}
+.gpt-site .door-link .door-cta{margin-top:6px;font-size:15px;font-weight:750;text-decoration:underline;text-underline-offset:5px}
 

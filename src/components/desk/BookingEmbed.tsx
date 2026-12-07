@@ -186,6 +186,19 @@ const CALENDARS: Record<Desk, string> = {
 const RESIZER_SRC = "https://link.novadatech.com/js/form_embed.js";
 
 /**
+ * The booking widget URL for a desk, attributed to the page that embeds
+ * it. Exported so the ChatGPT-design pages (components/gpt) book through
+ * exactly the same calendars and attribution as this component.
+ */
+export function bookingSrc(desk: Desk, source: string): string {
+  return (
+    `https://link.novadatech.com/widget/booking/${CALENDARS[desk]}` +
+    `?utm_source=novadatech.com.au&utm_medium=website&utm_campaign=${desk}` +
+    `&utm_content=${encodeURIComponent(source)}`
+  );
+}
+
+/**
  * Load the provider's iframe resizer once per document. Idempotent by
  * design: several pages embed the calendar, and a client-side navigation
  * between two of them must not execute the script a second time. Never
@@ -230,10 +243,7 @@ export default function BookingEmbed({
     ensureResizer();
   }, [source]);
 
-  const src =
-    `https://link.novadatech.com/widget/booking/${CALENDARS[desk]}` +
-    `?utm_source=novadatech.com.au&utm_medium=website&utm_campaign=${desk}` +
-    `&utm_content=${encodeURIComponent(source)}`;
+  const src = bookingSrc(desk, source);
 
   const dark = tone === "dark";
   /* Concentric radii: the iframe's own 10px corner sits inside 8px of

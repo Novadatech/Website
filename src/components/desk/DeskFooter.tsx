@@ -50,7 +50,7 @@ import { AUDIENCES, CTA_LABEL, POSITION } from "@/content/offers";
  *
  * 🔴 AUSTRALIAN NUMBER. The other repo has its own; see the note above.
  */
-const PHONE = "+61 485 000 813";
+export const PHONE = "+61 485 000 813";
 
 /*
  * ⚠️ tel: TAKES DIGITS, THE LABEL KEEPS ITS FORMATTING. Strip every

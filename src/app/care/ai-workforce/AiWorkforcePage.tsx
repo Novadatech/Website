@@ -1,13 +1,5 @@
-"use client";
-
-import { ArrowRight, Check, ChevronDown, Star } from "lucide-react";
-
-import DeskFooter from "@/components/desk/DeskFooter";
-import StickyCta from "@/components/desk/StickyCta";
-import BookingEmbed from "@/components/desk/BookingEmbed";
-import { FRAME, GUTTER, MICRO, MICRO_TIGHT } from "@/components/desk/tokens";
-import { LpHeader } from "@/components/lp/kit";
-import ProductShot from "@/components/offer/ProductShot";
+import AiOfferView from "@/components/gpt/AiOfferView";
+import { AUDIENCES, POSITION } from "@/content/offers";
 
 /*
  * ══════════════════════════════════════════════════════════════════════
@@ -147,18 +139,16 @@ import ProductShot from "@/components/offer/ProductShot";
  * ⚠️ STARS ARE BLUE, NOT GREEN, and the rating is unbranded.
  * ══════════════════════════════════════════════════════════════════════
  */
-
-/* ── THE SOURCE PAGE'S GROUND ─────────────────────────────────────────
- * Measured off the rendered page. Constants because Tailwind only sees
- * complete class strings, so these go into `style`, never a class name.
- * ──────────────────────────────────────────────────────────────────── */
-const CREAM = "#FFFBF4";
-const CREAM_DEEP = "#FFF0DA";
-const DEEP = "#002687";
-
-/** The display face. See the long note in page.tsx: this is the one
-    brand departure on the page and it is three edits to revert. */
-const SERIF = { fontFamily: "var(--font-lp-serif), Georgia, serif" };
+/*
+ * 🔴 7 DECEMBER 2026: REBUILT IN THE CHATGPT-BUILT DESIGN (founder: "Use this
+ * new design" for the AI Workforce offer, the same design as Workforce
+ * Continuity). The layout is components/gpt/AiOfferView.tsx. EVERY WORD is
+ * still this file's: the arrays below are untouched, and the strings in the
+ * render at the bottom are the ones the old render carried. The legal floor
+ * above applies unchanged and is re-checked against the rendered HTML.
+ * The product mocks, icon artwork and HiBob ground described above are no
+ * longer rendered.
+ */
 
 /* ── CONTENT ──────────────────────────────────────────────────────── */
 
@@ -571,1071 +561,106 @@ const FAQ = [
   },
 ];
 
-/* ── PRIMITIVES ───────────────────────────────────────────────────── */
-
-function Cta({
-  children,
-  href = "#book",
-}: {
-  children: React.ReactNode;
-  href?: string;
-}) {
-  return (
-    <a
-      href={href}
-      /* ⚠️ sm:whitespace-nowrap, NOT whitespace-nowrap. "Book a discovery
-         call" wraps to three lines once the hero's text column narrows,
-         which makes the button 86px tall. It must still be allowed to
-         wrap below sm, where a grid item's auto min-width would
-         otherwise let the label set the floor for the whole column. */
-      className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xs bg-brand-500 px-6 text-[13px] font-bold uppercase tracking-caps text-white shadow-cta transition-[background-color,box-shadow] duration-150 ease-standard hover:bg-brand-600 hover:shadow-lift sm:whitespace-nowrap"
-    >
-      {children}
-      <ArrowRight
-        aria-hidden
-        className="h-4 w-4 transition-transform duration-150 ease-standard group-hover:translate-x-0.5"
-      />
-    </a>
-  );
-}
-
-function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      className="group inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-brand-500 pb-0.5 text-sm font-bold text-brand-500 transition-colors duration-150 hover:border-brand-700 hover:text-brand-700"
-    >
-      {children}
-      <ArrowRight
-        aria-hidden
-        className="h-4 w-4 transition-transform duration-150 ease-standard group-hover:translate-x-0.5"
-      />
-    </a>
-  );
-}
-
-function Section({
-  id,
-  bg = CREAM,
-  children,
-}: {
-  id?: string;
-  bg?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} style={{ backgroundColor: bg }}>
-      <div className={`${FRAME} ${GUTTER} py-16 md:py-24`}>{children}</div>
-    </section>
-  );
-}
-
-/**
- * The source page's section heading: slab serif, sentence case, centred,
- * with the sub directly beneath on a narrow measure. No index rail:
- * that rail is exactly the "looks like a blog" complaint the founder
- * made about the desk pages.
- */
-function SectionHead({
-  eyebrow,
-  children,
-  sub,
-  dark = false,
-  wide = false,
-}: {
-  eyebrow?: string;
-  children: React.ReactNode;
-  sub?: string;
-  dark?: boolean;
-  /**
-   * The source page sets its longest section headings on a much wider
-   * measure so they land in two big lines rather than four cramped
-   * ones: "Managing people globally is complex. HiBob makes it easy
-   * for 5,500+ customers worldwide." is one example. Founder asked for
-   * the same on the two longest headings here, 10 November 2026.
-   */
-  wide?: boolean;
-}) {
-  return (
-    /* ⚠️ THE WIDE VARIANT IS IN PIXELS, NOT ch, AND THAT IS THE POINT.
-       `ch` resolves against the WRAPPER's font, which is the body sans,
-       not the serif the heading is actually set in, so max-w-[64ch]
-       came out at 646px and the heading still broke over four lines.
-       Pixels are unambiguous. */
-    <div className={`mx-auto text-center ${wide ? "max-w-[34ch] sm:max-w-[620px] lg:max-w-[1000px]" : "max-w-[46ch]"}`}>
-      {eyebrow ? (
-        <p className={`${MICRO} mb-4 ${dark ? "text-brand-200" : "text-brand-500"}`}>
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2
-        style={SERIF}
-        className={`text-balance font-bold leading-[1.15] tracking-[-0.015em] ${
-          wide
-            ? "text-[clamp(1.55rem,1.1rem+1.7vw,2.25rem)]"
-            : "text-[clamp(1.75rem,1.15rem+2.3vw,2.75rem)]"
-        } ${dark ? "text-white" : "text-ink-950"}`}
-      >
-        {children}
-      </h2>
-      {sub ? (
-        <p
-          className={`mx-auto mt-5 max-w-[52ch] text-base leading-relaxed ${
-            dark ? "text-white/70" : "text-ink-600"
-          }`}
-        >
-          {sub}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-/* 🔴 BLUE, NOT GREEN, founder instruction 29 October 2026: a five-star
-   row in the review platform's green invites the brand complaint we
-   have already had two notices about, whatever the exact hex. */
-function Stars({ className = "h-4 w-4 fill-brand-500 text-brand-500" }) {
-  return (
-    <span aria-hidden className="flex items-center gap-0.5">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Star key={i} className={className} strokeWidth={0} />
-      ))}
-    </span>
-  );
-}
-
-/**
- * The organic shapes the source page floats its product cards over.
+/* ── RENDER ───────────────────────────────────────────────────────────
  *
- * ⚠️ ALWAYS INSIDE A CLIPPING ANCESTOR. These carry negative offsets,
- * and without `overflow-hidden` on the section they extend the document
- * past the viewport and the whole page scrolls sideways.
- *
- * 🔴 z-0 AND NOT -z-10. The bands paint their own background, so a
- * negatively stacked child renders BEHIND that background and the
- * shapes vanish completely. Shapes sit at z-0, product cards at z-10.
- * Do not "tidy" this back to a negative index: the markup looks
- * identical and the page renders blank.
- */
-function Blobs({ flip = false }: { flip?: boolean }) {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-      <svg
-        viewBox="0 0 400 400"
-        className={`absolute h-[150%] w-[150%] ${
-          flip ? "-right-24 -top-20" : "-left-24 -top-20"
-        }`}
-        fill="none"
-      >
-        <path
-          d="M118 36c44-18 92 2 112 42 19 39 6 86-26 112-33 26-83 29-113 4C60 168 50 118 63 82c9-24 20-35 55-46Z"
-          fill="#DCE6FF"
-          opacity="0.85"
-        />
-        <path
-          d="M262 214c34-10 72 10 84 44 12 33-4 71-36 86-33 15-74 5-91-26-17-30-8-70 24-89 8-5 12-10 19-15Z"
-          fill={CREAM_DEEP}
-        />
-        <path
-          d="M300 70c22-14 54-6 66 17 11 22 2 50-20 61-23 11-51 3-61-19-10-21-4-46 15-59Z"
-          fill="#A6BEFF"
-          opacity="0.75"
-        />
-      </svg>
-    </div>
-  );
-}
-
-/* ── THE PRODUCT VISUALS ──────────────────────────────────────────────
- *
- * Recreations of the source page's product shots, from the real Control
- * Centre: white cards, soft shadows, a detail card breaking out over
- * the main one, progress bars, a donut, an avatar cluster.
- *
- * ⚠️ WHITE CARDS, NOT THE INK PANELS THE REST OF THE ESTATE USES. On a
- * cream ground a dark panel reads as a hole. This matches the source.
- *
- * ⚠️ EVERY MOCK CARRIES AN "Example" CHIP. See the header: a figure
- * describing the state of one fictional record is ordinary dashboard
- * content; a figure describing what Novada achieves is never allowed in
- * one, and the chip is what stops a reader confusing the two.
- * ──────────────────────────────────────────────────────────────────── */
-
-function ExampleChip() {
-  return (
-    <span className="flex-shrink-0 rounded-xs bg-ink-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-caps text-ink-500">
-      Example
-    </span>
-  );
-}
-
-function Bar({ pct, tone = "brand" }: { pct: number; tone?: "brand" | "warm" }) {
-  return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
-      <div
-        className={`h-full rounded-full ${tone === "warm" ? "bg-signal-600" : "bg-brand-500"}`}
-        style={{ width: `${pct}%` }}
-      />
-    </div>
-  );
-}
-
-/** Initials avatar. ⚠️ NOT a real client's face: the only photograph on
-    this page is public/workforce/coordinator.jpg, which we own. */
-function Avatar({ i }: { i: string }) {
-  return (
-    <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border-2 border-white bg-brand-100 text-[12px] font-bold text-brand-700">
-      {i}
-    </span>
-  );
-}
-
-/**
- * THE HERO IMAGE.
- *
- * Founder instruction, 17 November 2026: **keep HiBob's design
- * exactly. Only the dashboard and the lady change, and the lady is to
- * be Caucasian and placed exactly where theirs is.** Build script:
- * hero_build3.py (session scratchpad).
- *
- * So this is NOT a fresh composition. It starts from the old hero.png
- * and makes three surgical swaps, leaving their arrangement untouched:
- *
- *   · the dashboard is NOVADA'S OWN Figma design, "01 - Overview
- *     CURRENT", cropped to THEIR panel ratio so it fills the rect
- *   · the figure is Pexels 35696305 by Tran Nhu Tuan (@kooldark),
- *     keyed out here, scaled so her head matches theirs and clipped at
- *     the panel bottom exactly as theirs was
- *   · their blobs, their placement, their colours, untouched
- *
- * 🔴 SO THE BLOBS ARE STILL HIBOB'S ARTWORK. This was raised with the
- * founder and reaffirmed. The two dominant rights are gone — the
- * model's likeness and their dashboard UI — and the shapes remain
- * theirs. Do not record this file as fully clean.
- *
- * ⚠️ PANEL RECT IS MEASURED FROM THE ALPHA, NOT BY EYE: opaque runs
- * cols 142..1810, rows 186..1078 at 2x. An eyeball reading said the
- * right edge was 1806; four columns of their orange banner then
- * survived and rendered as a stray orange hairline down the edge.
- * Their model's hair also feathers out past the panel at alpha 8-20,
- * so the right margin is cleared too and the blue shapes restored.
- *
- * ⚠️ WEBP, NOT PNG, AND THAT IS DELIBERATE. The art is a photograph
- * over flat shapes with an alpha channel. As PNG it is ~1.2 MB on the
- * LCP element; as WebP q92 it is 218 kB with the alpha intact and the
- * dashboard text still crisp. Kept at 2x (1876x1308) because the
- * <img> is 938 wide and renders ~590 CSS px.
- *
- * 🔴 WHAT IT REPLACED, SO NOBODY RESTORES IT. public/ai-workforce/
- * hero.png was HiBob's own marketing image hue-rotated -117 degrees
- * from magenta to blue: THEIR photograph of a real identifiable woman,
- * THEIR dashboard UI, THEIR brand shapes. A recolour is a derivative
- * work, not a clean-room rebuild, and three separate rights sat in it
- * — the photographer's copyright, the model's likeness (her release
- * covers HiBob, not us) and HiBob's UI design. Small real faces also
- * survived in the feed rows. ⚠️ hero.png is STILL referenced by the
- * homepage, /why-novada and the practices pages, and by the whole US
- * repo. Those are queued, not cleared.
- *
- * ⚠️ THE PEXELS LICENCE FORBIDS IMPLYING ENDORSEMENT. She is set
- * beside the product, unnamed and unquoted. Never place this image
- * next to a testimonial, a name or a quotation.
- *
- * ⚠️ IT IS A SINGLE FLAT IMAGE. There is no detail card and no Blobs
- * component over it any more, because the image carries its own
- * shapes, exactly as the source page's does. Do not add the old code
- * mock back on top of it.
- *
- * ⚠️ priority + fetchPriority: this is the LCP element on the page.
- */
-function HeroVisual() {
-  return (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
-      src="/ai-workforce/hero-workforce.webp"
-      alt="The Novada AI Workforce Control Centre, showing overnight verified work, open exceptions and the five agents in the AI Workforce, beside a care operations manager"
-      width={938}
-      height={654}
-      fetchPriority="high"
-      decoding="async"
-      /* ⚠️ NO max-w HERE. The source page lets this image fill its
-         half of the hero; capping it leaves a column of dead cream
-         beside the headline and the composition stops reading as a
-         pair. The negative right margin lets it run slightly past the
-         frame on wide screens, which is what theirs does too. */
-      className="h-auto w-full lg:-mr-6 xl:-mr-10"
-    />
-  );
-}
-
-/* ── FEATURE VISUALS: THE REAL PRODUCT ─────────────────────────────
- *
- * Founder instruction, 18 Nov 2026: replace the drawn mock windows with
- * the product's own screens, and keep the floating cards over them.
- * Each block shows the screen that proves ITS claim:
- *
- *   work     -> the execution timeline of one task, sick call to
- *               verified cover, plus its policy checks
- *   control  -> the task table: done, running, waiting, stuck
- *   systems  -> coverage read back from the roster, plus the systems
- *               the agent is connected to and their health
- *
- * Images: tools/product-shots (build.py). AU care screens only.
- * ⚠️ The second, smaller screen in each visual is hidden below sm: at
- * 390px it would cover most of the main one.
- */
-
-function ExecutionVisual() {
-  return (
-    <div className="relative pb-0 pt-12 sm:pb-16 sm:pr-10">
-        <div className="absolute right-0 top-0 z-20 w-[200px] rounded-lg border border-ink-100 bg-white p-4 text-center shadow-float">
-          <span className="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-white">
-            <Check aria-hidden className="h-4 w-4" strokeWidth={3} />
-          </span>
-          <p className="mt-2 text-[10px] font-semibold uppercase tracking-caps text-ink-400">
-            Handled overnight
-          </p>
-          <p style={SERIF} className="mt-1 text-sm font-bold text-ink-950 [text-wrap:balance]">
-            Shift covered in 13 min
-          </p>
-        </div>
-        <ProductShot
-          src="/product/care-execution.webp"
-          width={708}
-          height={768}
-          alt="The execution timeline of one task in the Novada Control Centre: a sick call at 06:08, the worker's eligibility checked, offers sent by SMS, a replacement accepted and the roster write verified by read-back at 06:21"
-          className="relative z-10 sm:mr-8"
-        />
-        <ProductShot
-          src="/product/care-policy.webp"
-          width={376}
-          height={283}
-          alt="Operating policy validation for the same task: all six checks passed"
-          className="absolute bottom-0 right-0 z-20 hidden w-[240px] sm:block"
-        />
-    </div>
-  );
-}
-
-function TaskTableVisual() {
-  return (
-    <div className="relative px-2 pb-16 pt-[88px] sm:px-6">
-        <div className="absolute left-0 top-0 z-20 w-[172px] rounded-lg border border-ink-100 bg-white p-4 shadow-float">
-          <div className="flex items-baseline justify-between gap-2">
-            <p style={SERIF} className="text-2xl font-bold text-ink-950">
-              85%
-            </p>
-            <span className="text-[10px] font-semibold uppercase tracking-caps text-ink-400">
-              Onboarding
-            </span>
-          </div>
-          <div className="mt-3">
-            <Bar pct={85} />
-          </div>
-        </div>
-
-        <ProductShot
-          src="/product/care-tasks.webp"
-          width={688}
-          height={658}
-          alt="The task table in the Novada Control Centre: each task with the agent that ran it and its status, from a critical uncovered shift to records verified complete"
-          className="relative z-10"
-        />
-
-        <div className="absolute bottom-0 right-0 z-20 w-[212px] rounded-lg border border-ink-100 bg-white p-4 text-center shadow-float">
-          <p style={SERIF} className="text-sm font-bold text-ink-950">
-            Overnight handover sent
-          </p>
-          <div aria-hidden className="mt-3 flex justify-center -space-x-2.5">
-            {["RK", "TN", "JD", "AO", "PM"].map((i) => (
-              <Avatar key={i} i={i} />
-            ))}
-          </div>
-        </div>
-    </div>
-  );
-}
-
-function SystemsVisual() {
-  return (
-    <div className="relative pb-0 sm:pb-24">
-        <div className="relative z-20 mb-4 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-ink-100 bg-white px-3 py-1.5 shadow-raise">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-brand-500" />
-            <span className="text-[11px] font-semibold text-ink-600">
-              Read back from your own roster
-            </span>
-          </span>
-          <ExampleChip />
-        </div>
-        <ProductShot
-          src="/product/care-coverage.webp"
-          width={698}
-          height={419}
-          alt="Shift coverage by day in the Novada Control Centre: scheduled shifts against shifts covered for each day of the week, every covered shift accepted, ratio-checked and read back from the roster"
-          className="relative z-10 sm:mr-12"
-        />
-        <ProductShot
-          src="/product/care-systems.webp"
-          width={364}
-          height={200}
-          alt="The systems the rostering agent is connected to, each with its health: rostering platform healthy, communications gateway healthy, payroll and timesheets degraded"
-          className="absolute bottom-0 right-0 z-20 hidden w-[300px] sm:block"
-        />
-        <Blobs flip />
-    </div>
-  );
-}
-
-const VISUALS: Record<string, React.ComponentType> = {
-  work: ExecutionVisual,
-  control: TaskTableVisual,
-  systems: SystemsVisual,
-};
-
-/* ── THE PAGE ─────────────────────────────────────────────────────── */
-
-/*
- * ══════════════════════════════════════════════════════════════════════
  * 🔴 THIS COMPONENT SERVES TWO ROUTES, AND IS NOT DUPLICATED FOR THE
  * SECOND ONE.
  *
  *   /care/ai-workforce      the organic page, indexed
  *   /care/ai-workforce/lp   the Meta ads landing page, noindex
  *
- * The paid page was asked for as "duplicate it". It is rendered from
- * this same file instead, with variant="ads", because a 1,670-line fork
- * does not stay a duplicate: the next copy or price edit lands on one
- * of the two and the paid page quietly goes on selling last month's
- * claims to the only traffic anyone is paying for.
- *
  * ⚠️ EVERYTHING THE VARIANT CHANGES IS A WAY OFF THE PAGE, OR
- * ATTRIBUTION. It changes no copy, no claim and no layout. If you find
- * yourself adding copy behind `ads`, the fork has started anyway and
- * the two pages are no longer the same offer.
- * ══════════════════════════════════════════════════════════════════════
- */
-export default function AiWorkforcePage({
-  variant = "organic",
-}: {
-  variant?: "organic" | "ads";
-}) {
+ * ATTRIBUTION: no nav, the logo scrolls to the top, the minimal footer,
+ * and its own booking `source` (the utm_content the CRM reads to tell
+ * whether the Meta spend produced a booking). No copy, no claim, no
+ * layout. 🔴 care-ai-workforce IS ITS OWN CALENDAR AND PIPELINE: never
+ * repoint it at another desk.
+ * ──────────────────────────────────────────────────────────────────── */
+export default function AiWorkforcePage({ variant = "organic" }: { variant?: "organic" | "ads" }) {
   const ads = variant === "ads";
-
   return (
-    <div
-      id="top"
-      data-theme="desk"
-      data-lp="cream"
-      className="min-h-screen font-sans"
-      style={{ backgroundColor: CREAM }}
-    >
-            {/* ⚠️ ON THE PAID ROUTE THE HEADER CARRIES NO NAV AND THE
-                LOGO DOES NOT LEAVE. "/" is the two-door router, so a
-                paid visitor tapping the logo out of habit is asked to
-                choose an audience they already chose by clicking the
-                ad. "#top" scrolls this page up instead. */}
-            <LpHeader showNav={!ads} logoHref={ads ? "#top" : "/ai-workforce"} />
-
-      <main>
-        {/* ── HERO ─────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden" style={{ backgroundColor: CREAM }}>
-          <div
-            className={`${FRAME} ${GUTTER} relative grid items-center gap-12 pb-20 pt-6 md:pb-28 md:pt-16 lg:grid-cols-[0.92fr_1.12fr] lg:gap-10`}
-          >
-            {/* ⚠️ min-w-0 ON BOTH GRID ITEMS. A grid item's min-width is
-                auto, not zero, so the widest unbreakable thing inside
-                either column silently widens BOTH and the h1 and the
-                paragraph render past the right gutter. Measured at
-                390px without it: columns 383px against a 350px box. */}
-            <div className="min-w-0">
-              <p className={`${MICRO} text-brand-500`}>
-                For NDIS, aged care &amp; home care providers
-              </p>
-
-              {/* 🔴 FOUNDER-APPROVED HERO LINE. Set in the serif and in
-                  sentence case to match the source page, but the words
-                  are untouched. */}
-              <h1
-                style={SERIF}
-                className="mt-5 text-[clamp(2.1rem,1.35rem+3.2vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.02em] text-ink-950"
-              >
-                AI Workforce that actually runs your care operations.
-              </h1>
-
-              {/* ⚠️ TWO SENTENCES. The live page runs 130 words here and
-                  that is the clearest instance of the problem the
-                  founder asked to fix. Do not grow it back. */}
-              <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-600">
-                The Novada AI Workforce runs rostering, compliance, HR and payroll,
-                after-hours calls and claims administration inside the systems
-                you already use. They complete approved work, ask before
-                anything consequential, and record every action in one place.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <Cta href="#book">Book a discovery call</Cta>
-                <a
-                  href="#employees"
-                  /* ⚠️ sm:whitespace-nowrap, NOT whitespace-nowrap: see
-                     the min-w-0 note above. An unwrappable label sets
-                     the floor for the whole column at 390px. */
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xs bg-brand-100 px-6 text-[13px] font-bold uppercase tracking-caps text-brand-700 transition-colors duration-150 ease-standard hover:bg-brand-200 sm:whitespace-nowrap"
-                >
-                  Meet your AI Workforce
-                  <ChevronDown aria-hidden className="h-4 w-4" />
-                </a>
-              </div>
-
-              {/* ⚠️ UNBRANDED BY NECESSITY. No platform name, no
-                  wordmark, no green, and nothing here is a link.
-
-                  ⚠️ THE "205 providers across Australia" COUNT AND THE
-                  CAPABILITIES QUALIFIER WERE REMOVED FROM THIS BLOCK ON
-                  FOUNDER INSTRUCTION, 10 November 2026. The scope point
-                  the qualifier carried still appears twice further down,
-                  in the integrations sub-line and in the FAQ answer
-                  "Can the AI Workforce actually complete tasks?". Do not
-                  restore it here without checking those are still in
-                  place. */}
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-                <div className="flex items-center gap-2.5">
-                  <Stars />
-                  <span className="text-sm font-bold text-ink-950">5.0</span>
-                  <span className="text-sm text-ink-500">from 77 provider reviews</span>
-                </div>
-              </div>
-            </div>
-
-            {/* The clearance padding that used to be here was for a
-                detail card that no longer exists: the hero is one flat
-                image now. */}
-            <div className="min-w-0 lg:pl-4">
-              <HeroVisual />
-            </div>
-          </div>
-        </section>
-
-        {/* ── PROVIDER STRIP ─────────────────────────────────────────
-            Their customer logo marquee. See the 🔴 note at the top:
-            their strip is their customers, so ours is the three
-            providers we can name. No borrowed logos, ever. */}
-        <section className="border-y border-ink-100/70" style={{ backgroundColor: CREAM_DEEP }}>
-          <div className={`${FRAME} ${GUTTER} py-10`}>
-            <p style={SERIF} className="text-center text-lg font-bold text-ink-800">
-              Australian care providers already run the Novada AI Workforce
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 md:gap-x-20">
-              {PROVIDERS.map((p) => (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  key={p.name}
-                  src={`/clients/${p.file}`}
-                  alt={p.name}
-                  className={`${p.h} w-auto object-contain`}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── WHY ──────────────────────────────────────────────────── */}
-        <Section>
-          <SectionHead>Why choose the Novada AI Workforce?</SectionHead>
-          <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            {WHY.map((w) => (
-              <div key={w.h} className="reveal text-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={w.img}
-                  alt=""
-                  width={130}
-                  height={130}
-                  className="mx-auto h-[104px] w-[104px] object-contain"
-                />
-                <h3 style={SERIF} className="mt-5 text-xl font-bold text-ink-950">
-                  {w.h}
-                </h3>
-                <p className="mx-auto mt-3 max-w-[34ch] text-[15px] leading-relaxed text-ink-600">
-                  {w.b}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* ⚠️ THE VALUE QUALIFIER THAT SAT HERE WAS REMOVED ON FOUNDER
-              INSTRUCTION, 10 November 2026. What now carries that point
-              is the FAQ answer to "Does Novada guarantee cost savings?",
-              which still begins with "No" and still says potential
-              efficiencies should be measured against a real operational
-              baseline. 🔴 That answer is now the only place on the page
-              where outcome is qualified at all. Do not shorten it. */}
-        </Section>
-
-        {/* ── FEATURE BLOCKS ───────────────────────────────────────── */}
-        {FEATURES.map((f, i) => {
-          const Visual = VISUALS[f.key];
-          const flip = i % 2 === 1;
-          return (
-            /* ⚠️ overflow-hidden IS LOAD-BEARING: the shapes behind each
-               product card carry negative offsets, and without a clip
-               they extend the document to 410px at a 390px viewport and
-               the whole page scrolls sideways. */
-            <section
-              key={f.key}
-              className="overflow-hidden"
-              style={{ backgroundColor: flip ? CREAM_DEEP : CREAM }}
-            >
-              <div
-                className={`${FRAME} ${GUTTER} grid items-center gap-14 py-16 md:py-24 lg:grid-cols-2 lg:gap-16`}
-              >
-                <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
-                  <h2
-                    style={SERIF}
-                    className="text-[clamp(1.6rem,1.15rem+1.8vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.015em] text-ink-950"
-                  >
-                    {f.h}
-                  </h2>
-                  <ul className="mt-7 flex flex-col gap-4">
-                    {f.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-3">
-                        <span
-                          aria-hidden
-                          className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-500 text-white"
-                        >
-                          <Check className="h-3 w-3" strokeWidth={3} />
-                        </span>
-                        <span className="text-[15px] leading-relaxed text-ink-600">{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {f.foot ? (
-                    <p className="mt-6 max-w-[58ch] border-l-2 border-ink-200 pl-4 text-sm leading-relaxed text-ink-500">
-                      {f.foot}
-                    </p>
-                  ) : null}
-                  <div className="mt-8">
-                    <TextLink href={f.link.href}>{f.link.label}</TextLink>
-                  </div>
-                </div>
-                <div className={`relative min-w-0 ${flip ? "lg:order-1" : ""}`}>
-                  <Visual />
-                </div>
-              </div>
-            </section>
-          );
-        })}
-
-        {/* ── THE DEEP BAND: SECTOR STATISTICS ─────────────────────────
-            🔴🔴 READ THE NOTE IN THE FILE HEADER BEFORE CHANGING ANY
-            FIGURE HERE. These are published Australian care-sector
-            statistics with their sources named. They are NOT Novada
-            results, and the heading, the captions, the per-figure
-            sources and the line underneath all exist to keep that
-            unambiguous. Never swap one for a Novada performance
-            number. */}
-        <section style={{ backgroundColor: DEEP }}>
-          <div className={`${FRAME} ${GUTTER} py-16 md:py-24`}>
-            <SectionHead dark>The business impact of an AI Workforce</SectionHead>
-
-            <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {SECTOR.map((s, i) => (
-                <div
-                  key={s.n + s.b}
-                  className="reveal text-center"
-                  style={{ ["--reveal-delay" as string]: `${Math.min(i, 4) * 60}ms` }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={s.img}
-                    alt=""
-                    width={78}
-                    height={78}
-                    className="mx-auto h-[62px] w-[62px] object-contain"
-                  />
-                  <p
-                    style={SERIF}
-                    className="tabular mt-4 text-[clamp(2.25rem,1.7rem+2.2vw,3.25rem)] font-bold leading-none tracking-[-0.02em] text-white"
-                  >
-                    {s.n}
-                  </p>
-                  <p className="mx-auto mt-3 max-w-[30ch] text-[15px] leading-relaxed text-white/75">
-                    {s.b}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── TESTIMONIALS ─────────────────────────────────────────────
-            Their card: the client's wordmark at the top, an italic serif
-            quote centred, the attribution beneath. See the 🔴 note
-            above TESTIMONIALS for why there are no faces. */}
-        <Section>
-          <SectionHead wide>
-            Running a care business is complex. Novada supports 205 providers
-            across Australia with the operations behind it.
-          </SectionHead>
-
-          {/* ⚠️ THE "all three run Novada AI Workforce" SENTENCE WAS
-              REMOVED ON FOUNDER INSTRUCTION, 10 November 2026. It was
-              Novada's own claim, deliberately kept outside the
-              quotation marks because none of the three quotes mentions
-              AI. With it gone the quotes stand as what they are, which
-              is testimony about working with Novada Tech. 🔴 DO NOT
-              SOLVE ITS ABSENCE BY EDITING AI INTO A QUOTE: no sentence
-              is ever put into a client's mouth, in either direction. */}
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((t, i) => (
-              <figure
-                key={t.org}
-                className="reveal flex flex-col rounded-lg border border-ink-100 bg-white px-7 py-8 text-center shadow-lift"
-                style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
-              >
-                <p
-                  style={SERIF}
-                  className="text-[15px] font-bold uppercase tracking-[0.03em] text-ink-950"
-                >
-                  {t.org}
-                </p>
-                <blockquote
-                  style={SERIF}
-                  className="mt-6 flex-1 text-[15px] italic leading-relaxed text-ink-700"
-                >
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-7 text-sm text-ink-500">
-                  {t.name}, {t.org}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </Section>
-
-        {/* ── LET US TALK ──────────────────────────────────────────── */}
-        <Section bg={CREAM_DEEP}>
-          <SectionHead sub="See how an AI Workforce would fit your operation:">
-            Let us talk
-          </SectionHead>
-          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {TALK.map((t) => (
-              <div key={t.h} className="reveal text-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={t.img}
-                  alt=""
-                  width={78}
-                  height={78}
-                  className="mx-auto h-[58px] w-[58px] object-contain"
-                />
-                <h3 style={SERIF} className="mt-4 text-base font-bold text-ink-950">
-                  {t.h}
-                </h3>
-                <p className="mx-auto mt-2 max-w-[32ch] text-sm leading-relaxed text-ink-600">
-                  {t.b}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <Cta href="#book">Book a discovery call</Cta>
-          </div>
-        </Section>
-
-        {/* ⚠️ THE ASSURANCE ROW WAS REMOVED ON FOUNDER INSTRUCTION,
-            10 November 2026. It held four items: permission-scoped
-            access, every action recorded, approval before consequential
-            actions, and built for Australian care. It sat in the slot
-            the source page uses for its awards row.
-
-            🔴 WHERE THOSE FOUR POINTS LIVE NOW: permission-scoped
-            access and the audit record are both in the FAQ answer to
-            "How is sensitive information protected?", and the approval
-            boundary is the middle column of the oversight band below.
-            Nothing was lost, but there is no longer a second copy of
-            any of them. Check that answer is still intact before
-            touching it. */}
-
-        {/* ── HUMAN OVERSIGHT ──────────────────────────────────────────
-            🔴 THE SOURCE PAGE HAS NO EQUIVALENT BAND. This one is not
-            optional and is not a candidate for the next round of cuts:
-            it is floor item 10, and the third column is the sentence
-            that separates an administrative assistant from an
-            unsupervised system making clinical, employment and
-            regulatory calls in a care setting. */}
-        <Section bg={CREAM_DEEP}>
-          {/* ⚠️ THE SUB-LINE WAS REMOVED ON FOUNDER INSTRUCTION,
-              10 November 2026. The heading and the three columns below
-              it carry the point on their own, and the third column is
-              still the one the reader finishes on. */}
-          <SectionHead wide>
-            Your AI Workforce does the routine work. Your people keep the
-            decisions.
-          </SectionHead>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {OVERSIGHT.map((o, i) => (
-              <div
-                key={o.h}
-                className="reveal flex flex-col rounded-lg border border-ink-100 bg-white p-7 shadow-lift"
-                style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
-              >
-                <h3 style={SERIF} className="text-lg font-bold text-ink-950">
-                  {o.h}
-                </h3>
-                <ul className="mt-5 flex flex-col gap-3">
-                  {o.items.map((t) => (
-                    <li key={t} className="flex items-start gap-3">
-                      <Check
-                        aria-hidden
-                        strokeWidth={2.5}
-                        className="mt-1 h-3.5 w-3.5 flex-shrink-0 text-brand-500"
-                      />
-                      <span className="text-sm leading-relaxed text-ink-600">{t}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <p
-            style={SERIF}
-            className="mx-auto mt-12 max-w-[60ch] text-center text-lg font-bold leading-snug text-ink-950"
-          >
-            The purpose of AI is to reduce unnecessary manual effort, not to
-            remove professional judgement, accountability or appropriate
-            safeguards from care delivery.
-          </p>
-        </Section>
-
-        {/* ── THE FIVE AI WORKFORCE AGENTS ────────────────────────────────── */}
-        <Section id="employees">
-          <SectionHead sub="Each one runs a defined operational lifecycle end to end. Start with the role under the most pressure and add others into the same Control Centre later.">
-            Meet the five agents in your AI Workforce
-          </SectionHead>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {EMPLOYEES.map((e, i) => (
-              <article
-                key={e.role}
-                className="reveal flex flex-col rounded-lg border border-ink-100 bg-white p-7 shadow-lift transition-[transform,box-shadow] duration-200 ease-standard hover:-translate-y-0.5"
-                style={{ ["--reveal-delay" as string]: `${Math.min(i, 4) * 60}ms` }}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <p className={`${MICRO} text-brand-500`}>{e.role}</p>
-                  <span className="flex-shrink-0 rounded-xs bg-brand-50 px-2 py-1 text-[10px] font-bold uppercase tracking-caps text-brand-700 ring-1 ring-brand-200">
-                    {e.stages}
-                  </span>
-                </div>
-
-                <h3 style={SERIF} className="mt-4 text-lg font-bold leading-snug text-ink-950">
-                  {e.lead}
-                </h3>
-
-                {/* The lifecycle's two ends. This is what makes the
-                    stage count on the chip mean something. */}
-                <p className="mt-3 text-xs font-medium uppercase tracking-caps text-ink-400">
-                  {e.span}
-                </p>
-
-                <ul className="mt-5 flex flex-1 flex-col gap-3">
-                  {e.does.map((d) => (
-                    <li key={d} className="flex items-start gap-3">
-                      <Check
-                        aria-hidden
-                        strokeWidth={2.5}
-                        className="mt-1 h-3.5 w-3.5 flex-shrink-0 text-brand-500"
-                      />
-                      <span className="text-sm leading-relaxed text-ink-600">{d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-
-            <div
-              className="flex flex-col justify-center rounded-lg p-7 ring-1 ring-brand-200"
-              style={{ backgroundColor: CREAM_DEEP }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/ai-workforce/stat-control.png"
-                alt=""
-                width={78}
-                height={78}
-                className="h-[54px] w-[54px] object-contain"
-              />
-              <h3 style={SERIF} className="mt-4 text-lg font-bold text-ink-950">
-                All of them report to one Control Centre
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-600">
-                Whichever agents you deploy, their tasks, approvals, exceptions and
-                activity records sit in the same place.
-              </p>
-              <div className="mt-6">
-                <TextLink href="#book">Talk through the roles</TextLink>
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* ── INTEGRATIONS ─────────────────────────────────────────────
-            Their logo tile grid. Founder-supplied partner list,
-            10 November 2026. See the note above INTEGRATIONS for the
-            three logos that had to be processed, and for the fact that
-            this list REPLACED the old "no named integrations until
-            confirmed" position. */}
-        <Section id="integrations" bg={CREAM_DEEP}>
-          <SectionHead sub="Your AI Workforce works inside the systems you already run. We confirm each system's permissions and capabilities during implementation.">
-            Integrates with the tools you already use
-          </SectionHead>
-
-          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {INTEGRATIONS.map((p) => (
-              <div
-                key={p.name}
-                className="reveal flex h-[104px] items-center justify-center rounded-lg border border-ink-100 bg-white p-5 shadow-raise"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/integrations/${p.file}`}
-                  alt={p.name}
-                  className="max-h-[42px] w-auto max-w-[130px] object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        {/* ── FAQ ──────────────────────────────────────────────────────
-            ⚠️ NATIVE <details>. No JS, keyboard and screen reader
-            support for free, and it still works if hydration never
-            finishes. */}
-        <Section>
-          <SectionHead>Frequently asked questions</SectionHead>
-
-          <div className="mx-auto mt-12 flex max-w-[76ch] flex-col gap-3">
-            {FAQ.map((f, i) => (
-              <details
-                key={f.q}
-                className="reveal group rounded-lg border border-ink-100 bg-white shadow-raise [&_summary::-webkit-details-marker]:hidden"
-                style={{ ["--reveal-delay" as string]: `${Math.min(i, 4) * 50}ms` }}
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 p-6 text-base font-semibold text-ink-950">
-                  <span>{f.q}</span>
-                  <ChevronDown
-                    aria-hidden
-                    className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink-400 transition-transform duration-200 ease-standard group-open:rotate-180"
-                  />
-                </summary>
-                <p className="px-6 pb-6 text-sm leading-relaxed text-ink-600">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </Section>
-
-        {/* ── BOOK ─────────────────────────────────────────────────── */}
-        <section id="book" style={{ backgroundColor: DEEP }}>
-          <div className={`${FRAME} ${GUTTER} py-16 md:py-24`}>
-            <SectionHead
-              dark
-              sub="A free 30-minute conversation about your operational workload, your systems, and which repetitive tasks could be handled safely. No obligation to proceed."
-            >
-              Launch your next AI operations team
-            </SectionHead>
-
-            <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-12">
-              <div className="min-w-0">
-                <p className={`${MICRO} text-brand-200`}>On the call we will</p>
-                <ul className="mt-5 flex flex-col gap-3.5">
-                  {[
-                    "Walk through your current admin workload and systems.",
-                    "Find your highest-volume repetitive tasks.",
-                    "Say which of them could be safely automated, and which could not.",
-                    "Explain the five roles and how the Control Centre works.",
-                    "Agree the scope, the next steps and the timeline.",
-                  ].map((t) => (
-                    <li key={t} className="flex items-start gap-3">
-                      <Check
-                        aria-hidden
-                        strokeWidth={2.5}
-                        className="mt-1 h-3.5 w-3.5 flex-shrink-0 text-brand-200"
-                      />
-                      <span className="text-sm leading-relaxed text-white/80">{t}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-8 border-t border-white/15 pt-6 text-sm text-white/55">
-                  30 minutes. No cost.
-                </p>
-              </div>
-
-              <div className="min-w-0">
-                {/* 🔴 care-ai-workforce IS ITS OWN CALENDAR
-                    (WP6oumjuphxHD9rJBNKX) AND ITS OWN PIPELINE. Never
-                    repoint this at care-rostering or care-continuity:
-                    those feed different pipelines, so borrowing one
-                    files an AI Workforce enquiry against a different
-                    offer, with a different confirmation page and a
-                    different coordinator. Unlike a booking that cannot
-                    be made, that one cannot be recovered.
-
-                    ⚠️ `source` is what the confirmation page and the
-                    CRM read to attribute the booking. Changing it
-                    silently breaks attribution without breaking the
-                    booking, which is the hardest kind of fault to
-                    notice. */}
-                {/* ⚠️ THE PAID ROUTE BOOKS THE SAME CALENDAR AND THE
-                    SAME PIPELINE, and differs only by `source`. That
-                    string is the utm_content on the widget and the
-                    attribution the CRM reads, so it is the only thing
-                    that will let anyone answer whether the Meta spend
-                    produced a booking. Changing it silently breaks
-                    attribution without breaking the booking. */}
-                <BookingEmbed
-                  desk="care-ai-workforce"
-                  source={ads ? "care-ai-workforce-meta-lp" : "care-ai-workforce"}
-                  tone="dark"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* 🔴 bookHref="#book" ON BOTH VARIANTS, AND IT WAS MISSING.
-          DeskFooter defaults to "/#book", and the homepage #book is an
-          offer CHOOSER, not a calendar. So the footer link asked a
-          reader who was already on this offer page, had scrolled the
-          whole thing and was ready to book, to go back to the homepage
-          and pick an offer they had already picked. The component's own
-          docstring says pages that own a #book must pass it; HubPage,
-          ServicePage and PillarPage all did, and this page did not.
-
-          ⚠️ THE PHONE NUMBER IS PASSED ONLY ON THE PAID ROUTE, and only
-          because this is the Australian site. It was removed from this
-          footer on 6 September 2026 because +61 is a country signal to
-          a US visitor on novadatech.com. An Australian ad audience
-          reads a local number as reassurance instead. */}
-      <DeskFooter
-        bookHref="#book"
-        variant={ads ? "minimal" : "full"}
-        ctaLabel={ads ? "Book a discovery call" : undefined}
-      />
-
-      {/* ⚠️ CLEARANCE FOR THE STICKY BAR. Without it the bar covers the
-          last line of the footer on a phone, where it is tallest
-          because the tagline wraps above a full-width button. */}
-      <div aria-hidden className="h-28 sm:h-20" />
-
-      <StickyCta
-        label="Book your AI Workforce discovery call"
-        tagline="Free 30-minute discovery conversation."
-        href="#book"
-      />
-    </div>
+    <AiOfferView
+      o={{
+        ads,
+        hero: {
+          audience: "For NDIS, aged care & home care providers",
+          /* 🔴 FOUNDER-APPROVED HERO LINE, words untouched (split only so
+             the second half takes the design's accent colour). */
+          h1a: "AI Workforce that actually runs",
+          h1b: "your care operations.",
+          lead: "The Novada AI Workforce runs rostering, compliance, HR and payroll, after-hours calls and claims administration inside the systems you already use. They complete approved work, ask before anything consequential, and record every action in one place.",
+          secondary: { label: "Meet your AI Workforce", href: "#employees" },
+          rating: "from 77 provider reviews",
+          note: "Free 30-minute discovery call · No obligation",
+        },
+        previewTitle: "Five agents. One Control Centre.",
+        previewIntro: "Each one runs a defined operational lifecycle end to end.",
+        previewOutcome: {
+          t: "All of them report to one Control Centre",
+          p: "Whichever agents you deploy, their tasks, approvals, exceptions and activity records sit in the same place.",
+        },
+        providers: { line: "Australian care providers already run the Novada AI Workforce", logos: PROVIDERS },
+        why: { title: "Why choose the Novada AI Workforce?", items: WHY },
+        featuresTitle: "What your AI Workforce does",
+        features: FEATURES,
+        stats: { title: "The business impact of an AI Workforce", items: SECTOR },
+        testimonials: {
+          title: "Running a care business is complex. Novada supports 205 providers across Australia with the operations behind it.",
+          items: TESTIMONIALS,
+        },
+        talk: { title: "Let us talk", sub: "See how an AI Workforce would fit your operation:", items: TALK, cta: "Book a discovery call" },
+        oversight: {
+          title: "Your AI Workforce does the routine work. Your people keep the decisions.",
+          columns: OVERSIGHT,
+          note: "The purpose of AI is to reduce unnecessary manual effort, not to remove professional judgement, accountability or appropriate safeguards from care delivery.",
+        },
+        agents: {
+          title: "Meet the five agents in your AI Workforce",
+          sub: "Each one runs a defined operational lifecycle end to end. Start with the role under the most pressure and add others into the same Control Centre later.",
+          items: EMPLOYEES,
+          centre: {
+            h: "All of them report to one Control Centre",
+            p: "Whichever agents you deploy, their tasks, approvals, exceptions and activity records sit in the same place.",
+            link: { label: "Talk through the roles", href: "#book" },
+          },
+        },
+        integrations: {
+          title: "Integrates with the tools you already use",
+          sub: "Your AI Workforce works inside the systems you already run. We confirm each system's permissions and capabilities during implementation.",
+          items: INTEGRATIONS,
+        },
+        faq: FAQ,
+        book: {
+          title: "Launch your next AI operations team",
+          sub: "A free 30-minute conversation about your operational workload, your systems, and which repetitive tasks could be handled safely. No obligation to proceed.",
+          listLabel: "On the call we will",
+          list: [
+            "Walk through your current admin workload and systems.",
+            "Find your highest-volume repetitive tasks.",
+            "Say which of them could be safely automated, and which could not.",
+            "Explain the five roles and how the Control Centre works.",
+            "Agree the scope, the next steps and the timeline.",
+          ],
+          note: "30 minutes. No cost.",
+          desk: "care-ai-workforce",
+          source: ads ? "care-ai-workforce-meta-lp" : "care-ai-workforce",
+          widgetTitle: "Book a discovery call with Novada",
+        },
+        sticky: "Book your AI Workforce discovery call",
+        cta: { label: "Book a discovery call", short: "Book a call" },
+        solutions: AUDIENCES.map((a) => ({ label: a.name, href: a.href })),
+        footer: {
+          copy: `${POSITION} Alongside your team, never instead of them.`,
+          cols: [
+            {
+              title: "Who we run it for",
+              links: [...AUDIENCES.map((a) => ({ label: a.name, href: a.href })), { label: "Why Novada", href: "/why-novada" }],
+            },
+          ],
+          tagline: "Our own team. Never a call centre.",
+        },
+        email: "support@novadatech.com.au",
+      }}
+    />
   );
 }
