@@ -23,7 +23,7 @@ import WcSiteBehaviour from "@/components/wc/WcSiteBehaviour";
 export default function WcSite({ body }: { body: string }) {
   return (
     <>
-      <div className="wc-site" dangerouslySetInnerHTML={{ __html: body }} />
+      <div className="gpt-site wc-site" dangerouslySetInnerHTML={{ __html: body }} />
       <WcSiteBehaviour />
     </>
   );

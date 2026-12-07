@@ -106,7 +106,7 @@ export default function WcConfirmed({ copy }: { copy: WcConfirmedCopy }) {
   ];
 
   return (
-    <div className="wc-site">
+    <div className="gpt-site wc-site">
       <div dangerouslySetInnerHTML={{ __html: WC_SITE_CHROME.header }} />
       <main id="main">
         <div className="hero-wrap">
