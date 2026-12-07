@@ -1,0 +1,51 @@
+
+/* ══ ADDITIONS (founder-permitted changes, 7 Dec 2026) ══════════════════
+   Written in the source site's own tokens so they read as part of it. */
+
+/* 1. Our logo: the Novada Tech mark and wordmark replace "novada." */
+.brand-mark{width:34px;height:34px;flex:none;display:block}
+.brand{letter-spacing:-.045em}
+.brand i{color:#8fb0ff}
+.site-header .brand{font-size:26px}
+.footer-logo{display:inline-flex;gap:11px;align-items:center}
+.site-footer .footer-logo .footer-brand{font-size:26px}
+/* Phones: "Novada Tech" + mark is wider than "novada.", so it is
+   tightened here to keep the header's "Free review" button on one line,
+   as on the source site (measured at 390px). */
+@media(max-width:480px){.site-header .logo{gap:8px}.brand-mark{width:26px;height:26px}.site-header .brand{font-size:20px}}
+@media(max-width:359px){.site-header .brand i{display:none}}
+
+/* 3. The review rating, under the hero button */
+.stars{display:inline-flex;gap:2px;line-height:0}
+.stars svg{width:17px;height:17px;fill:#f5bf42}
+.hero-rating{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:22px 0 0;font-size:15px;line-height:1.4;color:#d8e9e6}
+.hero-rating strong{color:white;font-weight:750}
+.hero-rating+.cta-note{margin-top:8px}
+
+/* 4. Client testimonials, before the FAQ */
+.testimonials{background:#edf3e9;border-top:1px solid #d9e5d6}
+.testimonials-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:36px}
+.testimonials-head .section-head{margin-bottom:0}
+.testimonials-score{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;padding-bottom:8px}
+.testimonials-score .stars svg{width:22px;height:22px}
+.testimonials-score p{margin:0;font-size:16px;color:var(--muted)}
+.testimonials-score strong{color:var(--ink);font-weight:750}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{margin:0;display:flex;flex-direction:column;gap:18px;background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 12px 26px #1f44160d}
+.testimonial-card blockquote{margin:0;flex:1}
+.testimonial-card blockquote p{margin:0;font-size:16px;line-height:1.65;color:var(--text)}
+.testimonial-card figcaption{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;line-height:1.45;color:var(--muted)}
+.testimonial-card figcaption strong{display:block;color:var(--ink);font-size:16px;font-weight:750}
+.testimonial-logo{width:52px;height:52px;object-fit:contain;flex:none;border-radius:12px;background:#f7f8f4;border:1px solid var(--line);padding:6px}
+@media(max-width:1120px){.testimonial-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.testimonials-head{flex-direction:column;align-items:flex-start;gap:18px}.testimonials-score{align-items:flex-start;padding:0}.testimonial-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.testimonial-card{padding:24px}}
+
+/* The booking calendar in the review card (replaces the email button).
+   Its height is set by the provider's resizer once the widget reports in
+   (633px at this card's width, measured). The floor must stay BELOW that,
+   because min-height beats the resizer's inline height: at 780px it left
+   a white gap under the calendar. Scrolling stays on as the fallback if
+   the resizer never completes. */
+.booking-frame{display:block;width:100%;min-height:600px;border:0;border-radius:12px;margin:4px 0 0;background:white}
+.booking-card .email-note{margin-top:14px}

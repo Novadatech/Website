@@ -6,31 +6,26 @@
  * repos; the per-market words come in as props from each site's route,
  * src/app/workforce-continuity/confirmed/page.tsx.
  *
- * 🔴 ONE PAGE PER MARKET, EVERY INDUSTRY. Founder, 27 Nov 2026: the
- * offer has ONE calendar for Australia and ONE for the United States,
- * and every booking from that market redirects here whichever industry
- * page it came from. So nothing on this page may name an industry, a
- * role type or a page the booker came from. Keep it general.
+ * 🔴 7 Dec 2026: rebuilt in the ChatGPT-built site's design with its own
+ * header and footer (WC_SITE_CHROME, generated), like every other
+ * Workforce Continuity page.
  *
- * ⚠️ WC CHROME ONLY. Workforce Continuity never links to the AI
- * Workforce pages (founder rule), which is why this does not reuse
- * components/desk/ConfirmedPage: that one carries the AI header and
- * footer. The pixel logic below is the same as there.
+ * 🔴 ONE PAGE PER MARKET, EVERY INDUSTRY. Founder, 27 Nov 2026: one
+ * calendar per market redirects here from every industry page, so nothing
+ * on this page may name an industry, a role type or the page the booker
+ * came from.
  *
- * ⚠️ content_category IS "workforce-continuity", a NEW category, so WC
- * bookings never inflate the care or practices conversions. A Meta
- * custom conversion for it does not exist yet.
+ * ⛔ HIDDEN FROM SEARCH (noindex in the route). Founder, 27 Nov 2026.
  *
- * ⚠️ THE BASE PIXEL AND PageView COME FROM src/app/layout.tsx. This adds
- * the Schedule event only; ensureFbq returns the existing fbq.
+ * ⚠️ content_category IS "workforce-continuity", so WC bookings never
+ * inflate the care or practices conversions. The base pixel and PageView
+ * come from src/app/layout.tsx; this adds the Schedule event only.
  * ══════════════════════════════════════════════════════════════════════
  */
 
-import { useEffect, type ComponentType } from "react";
-import { Check, ClipboardList, FileText, Mail } from "lucide-react";
-import { FRAME, GUTTER, MICRO } from "@/components/desk/tokens";
-import { CREAM, CREAM_DEEP, SERIF } from "@/components/lp/kit";
-import { WcFooter, WcHeader } from "@/components/wc/WcChrome";
+import { useEffect } from "react";
+import WcSiteBehaviour from "@/components/wc/WcSiteBehaviour";
+import { WC_SITE_CHROME } from "@/content/wcSite.generated";
 import { WC_BASE, WC_EMAIL } from "@/content/wc";
 
 const PIXEL_ID = "3515804598723791";
@@ -68,11 +63,17 @@ function ensureFbq(): Fbq | undefined {
 export type WcConfirmedCopy = {
   /** "You're booked" lead paragraph. */
   lead: string;
-  /** The "have your workforce picture handy" card. */
+  /** The "have your workforce picture handy" item. */
   prepare: string;
-  /** The "what you'll leave with" card. */
+  /** The "what you'll leave with" item. */
   leaveWith: string;
 };
+
+const TICK = (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m5 12 4 4L19 6" />
+  </svg>
+);
 
 export default function WcConfirmed({ copy }: { copy: WcConfirmedCopy }) {
   useEffect(() => {
@@ -95,79 +96,71 @@ export default function WcConfirmed({ copy }: { copy: WcConfirmedCopy }) {
     }
   }, []);
 
-  const steps: { icon: ComponentType<{ className?: string; strokeWidth?: number }>; title: string; body: string }[] = [
+  const steps = [
     {
-      icon: Mail,
       title: "Check your email",
       body: "Your confirmation and calendar invite are on the way. Check your spam folder if nothing arrives within a few minutes.",
     },
-    { icon: ClipboardList, title: "Have your workforce picture handy", body: copy.prepare },
-    { icon: FileText, title: "What you’ll leave with", body: copy.leaveWith },
+    { title: "Have your workforce picture handy", body: copy.prepare },
+    { title: "What you’ll leave with", body: copy.leaveWith },
   ];
 
   return (
-    <div data-theme="desk" data-lp="cream" className="min-h-screen font-sans" style={{ backgroundColor: CREAM }}>
-      <WcHeader cta={{ href: WC_BASE, label: "See the service", short: "The service" }} anchorBase={WC_BASE} />
-
-      <main>
-        <section className="relative overflow-hidden" style={{ backgroundColor: CREAM }}>
-          <div className={`${FRAME} ${GUTTER} py-14 md:py-20`}>
-            <div className="mx-auto max-w-[760px] text-center">
-              <span aria-hidden className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 shadow-cta">
-                <Check aria-hidden className="h-7 w-7 text-white" strokeWidth={2.4} />
-              </span>
-              <p className={`${MICRO} text-brand-500`}>Booking confirmed</p>
-              <h1
-                style={SERIF}
-                className="mt-4 text-balance text-[clamp(1.9rem,1.2rem+2.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.015em] text-ink-950"
-              >
-                Your workforce review is booked.
+    <div className="wc-site">
+      <div dangerouslySetInnerHTML={{ __html: WC_SITE_CHROME.header }} />
+      <main id="main">
+        <div className="hero-wrap">
+          <section className="hero container hero--information confirmed-hero" aria-labelledby="hero-title">
+            <div className="hero-copy">
+              <p className="audience">Booking confirmed</p>
+              <h1 id="hero-title">
+                Your workforce review <span>is booked.</span>
               </h1>
-              <p className="mx-auto mt-6 max-w-[58ch] text-lg leading-relaxed text-ink-600">{copy.lead}</p>
+              <p className="lead">{copy.lead}</p>
+              <div className="hero-actions">
+                <a className="btn" href={WC_BASE}>
+                  Back to Workforce Continuity
+                </a>
+              </div>
+              <p className="cta-note">Free 30-minute review · No obligation</p>
             </div>
-          </div>
-        </section>
-
-        <section style={{ backgroundColor: CREAM_DEEP }}>
-          <div className={`${FRAME} ${GUTTER} py-16 md:py-20`}>
-            <div className="grid gap-5 md:grid-cols-3">
+          </section>
+        </div>
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <div className="eyebrow">Before your call</div>
+              <h2>
+                Three things
+                <br />
+                worth knowing.
+              </h2>
+            </div>
+            <div className="editorial-grid">
               {steps.map((s) => (
-                <div key={s.title} className="rounded-lg border border-ink-100 bg-white p-7 shadow-float">
-                  <span aria-hidden className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-100">
-                    <s.icon aria-hidden className="h-5 w-5 text-brand-600" strokeWidth={1.9} />
-                  </span>
-                  <h2 style={SERIF} className="text-xl font-bold leading-snug text-ink-950">{s.title}</h2>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{s.body}</p>
-                </div>
+                <article key={s.title} className="editorial-item">
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
-
-        <section style={{ backgroundColor: CREAM }}>
-          <div className={`${FRAME} ${GUTTER} py-14 md:py-16`}>
-            <div className="mx-auto max-w-[760px] text-center">
-              <p className="text-base text-ink-600">
-                Need to reach us before the call?{" "}
-                <a
-                  href={`mailto:${WC_EMAIL}`}
-                  className="inline-flex min-h-11 items-center font-semibold text-brand-500 underline-offset-4 hover:underline"
-                >
-                  {WC_EMAIL}
-                </a>
-              </p>
-              <a
-                href={WC_BASE}
-                className={`${MICRO} mt-7 inline-flex min-h-11 items-center text-ink-500 transition-colors duration-150 hover:text-brand-500`}
-              >
-                Back to Workforce Continuity
-              </a>
-            </div>
+        <section className="section closing" aria-labelledby="closing-title">
+          <div className="container">
+            <div className="eyebrow">Need to reach us before the call?</div>
+            <h2 id="closing-title">We’re one email away.</h2>
+            <ul className="agenda">
+              <li>
+                {TICK}
+                <a href={`mailto:${WC_EMAIL}`}>{WC_EMAIL}</a>
+              </li>
+            </ul>
           </div>
         </section>
       </main>
-
-      <WcFooter anchorBase={WC_BASE} />
+      <div dangerouslySetInnerHTML={{ __html: WC_SITE_CHROME.footer }} />
+      <WcSiteBehaviour />
     </div>
   );
 }

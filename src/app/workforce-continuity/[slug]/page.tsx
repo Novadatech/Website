@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { lpSerif } from "@/lib/fonts";
 
-import WcPageView from "@/components/wc/WcPage";
-import { WC_PAGES } from "@/content/wc";
+import WcSite from "@/components/wc/WcSite";
+import { WC_SITE } from "@/content/wcSite.generated";
 
 /*
- * /workforce-continuity/<page> — what-we-do, how-it-works,
- * who-we-support and the five industry solutions. Founder instruction
- * 25 Nov 2026. Every page is static (generateStaticParams), copy in
- * src/content/wc.ts, its own visuals in components/wc/WcVisuals.tsx.
+ * /workforce-continuity/<page> : the other eight Workforce Continuity
+ * pages, each the matching page of the ChatGPT-built site (founder,
+ * 7 Dec 2026); see components/wc/WcSite.tsx and
+ * tools/wc-site/build_wc_site.py. A static folder beside [slug]
+ * (confirmed) wins over this route.
  */
-const SLUGS = Object.keys(WC_PAGES).filter((s) => s !== "home");
+const SLUGS = Object.keys(WC_SITE).filter((s) => s !== "");
 
 export const dynamicParams = false;
 
@@ -21,23 +21,19 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const page = WC_PAGES[slug];
+  const page = WC_SITE[slug];
   if (!page) return {};
   return {
-    title: page.title,
+    title: { absolute: page.title },
     description: page.description,
     alternates: { canonical: `/workforce-continuity/${slug}` },
-    openGraph: { locale: "en_AU", siteName: "Novada", title: page.title, description: page.description, type: "website" },
+    openGraph: { locale: "en_AU", siteName: "Novada Tech", title: page.title, description: page.description, type: "website" },
   };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const page = WC_PAGES[slug];
+  const page = WC_SITE[slug];
   if (!page) notFound();
-  return (
-    <div className={lpSerif.variable}>
-      <WcPageView page={page} />
-    </div>
-  );
+  return <WcSite body={page.body} />;
 }

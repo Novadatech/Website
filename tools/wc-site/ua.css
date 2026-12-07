@@ -1,0 +1,21 @@
+/* ══ BROWSER DEFAULTS, RESTORED ════════════════════════════════════════
+   The ChatGPT site was written for a bare browser and leans on its
+   default styles (bold headings, paragraph and list margins, inline
+   SVG). Our root layout loads Tailwind's preflight, which strips them,
+   so without this block every heading renders at regular weight and the
+   spacing drifts. These are Chrome's own defaults. They sit BEFORE the
+   site's CSS, so any rule the site sets itself still wins. */
+h1{font-size:2em;margin-block:.67em;font-weight:bold}
+h2{font-size:1.5em;margin-block:.83em;font-weight:bold}
+h3{font-size:1.17em;margin-block:1em;font-weight:bold}
+h4{margin-block:1.33em;font-weight:bold}
+p{margin-block:1em}
+ul,ol{margin-block:1em;padding-inline-start:40px}
+ul{list-style:disc}
+ol{list-style:decimal}
+blockquote,figure{margin:1em 40px}
+small{font-size:smaller}
+b,strong{font-weight:bolder}
+img,svg,video{display:inline;vertical-align:baseline}
+img,video{max-width:none;height:auto}
+
